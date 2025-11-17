@@ -1,0 +1,52 @@
+#include <Servo.h>
+
+Servo telhado; 
+
+int LDR = A0;            
+int LEDverde = 5;            
+int LEDamarelo = 6;      
+int LEDvermelho = 7;    
+
+int valorLuz = 0;        
+
+int limiteAlto = 950;    
+int limiteBaixo = 500;   
+
+void setup(){
+  Serial.begin(9600);        
+  pinMode(LEDverde, OUTPUT);
+  pinMode(LEDamarelo, OUTPUT);
+  pinMode(LEDvermelho, OUTPUT);
+  telhado.attach(8);         
+}
+
+void loop(){
+  
+  valorLuz = analogRead(LDR);
+  Serial.print("\n Valor:");
+  Serial.print(valorLuz);
+
+  if (valorLuz > limiteAlto){
+   
+    digitalWrite(LEDverde, HIGH);
+    digitalWrite(LEDamarelo, LOW);
+    digitalWrite(LEDvermelho, LOW);
+    telhado.write(0); 
+  } 
+  else if (valorLuz > limiteBaixo){
+
+    digitalWrite(LEDverde, LOW);
+    digitalWrite(LEDamarelo, HIGH);
+    digitalWrite(LEDvermelho, LOW);
+    telhado.write(45); 
+  } 
+  else{
+    
+    digitalWrite(LEDverde, LOW);
+    digitalWrite(LEDamarelo, LOW);
+    digitalWrite(LEDvermelho, HIGH);
+    telhado.write(90); 
+  }
+
+  delay(500); 
+}
