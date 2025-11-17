@@ -9,8 +9,8 @@ int LEDvermelho = 7;
 
 int valorLuz = 0;        
 
-int limiteAlto = 950;    
-int limiteBaixo = 500;   
+int limiteAlto = 920;    
+int limiteBaixo = 720;   
 
 void setup(){
   Serial.begin(9600);        
@@ -48,5 +48,5 @@ void loop(){
     telhado.write(90); 
   }
 
-  delay(500); 
+  delay(2000); 
 }
